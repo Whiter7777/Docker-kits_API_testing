@@ -1,0 +1,12 @@
+pytest==7.4.4
+httpx==0.28.1
+pydantic==2.10.6
+PyHamcrest==2.1.0
+allure-pytest==2.13.5
+selenium==4.24.0
+webdriver-manager==4.0.2
+dependency-injector-fork==4.42.1
+py-selenium-auto==0.4.7
+pytest-xdist==3.5.0
+opencv-python==4.11.0.86
+numpy==2.2.3
