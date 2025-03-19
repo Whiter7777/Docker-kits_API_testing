@@ -29,10 +29,10 @@ class ProjectsPage(Form):
         if self.add_project_button.state.is_enabled():
             self.add_project_button.click()
 
-    def add_project_page_is_closed(self):
+    def is_add_project_page_closed(self):
         return self.add_project_label.state.wait_for_not_displayed()
 
-    def added_project_in_table(self, project_name):
+    def is_added_project_in_table(self, project_name):
         self.added_project_button = self._element_factory.get_button(Locator(
             By.XPATH, f"//*[text()='{project_name}']"), "Added Project Button")
         return self.added_project_button.state.is_displayed()

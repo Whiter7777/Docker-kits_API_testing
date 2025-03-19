@@ -15,7 +15,7 @@ class AddedProjectPage(Form):
         driver = BrowserServices.Instance.browser.driver
         return driver.get_screenshot_as_file(file_name)
 
-    def added_test_in_table(self, test_name):
+    def is_added_test_in_table(self, test_name):
         self.added_test_button = self._element_factory.get_button(Locator(
             By.XPATH, f"//*[text()='{test_name}']"), "Added Test Button")
         return self.added_test_button.state.wait_for_displayed()

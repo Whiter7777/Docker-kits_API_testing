@@ -69,10 +69,10 @@ class TestDockerKitsBench(TestBase):
             assert add_project_page.get_alert_message_text() == alert_message.format(project_name)
 
             BrowserServices.Instance.browser.tabs.switch_to_first_tab(close_current=True)
-            assert projects_page.add_project_page_is_closed()
+            assert projects_page.is_add_project_page_closed()
 
             BrowserServices.Instance.browser.refresh()
-            assert projects_page.added_project_in_table(project_name)
+            assert projects_page.is_added_project_in_table(project_name)
 
         with allure.step("Add new test"):
             added_project_page = AddedProjectPage()
@@ -89,7 +89,7 @@ class TestDockerKitsBench(TestBase):
             test_id = new_test_response.text
 
         with allure.step("Add logs"):
-            random_log_text = RandomDataUtils().generate_random_text(
+            random_log_text = RandomDataUtils().get_random_text(
                 TestManager().get_test_data().letters_quant_in_range, TestManager().get_test_data().words_num)
 
             data_key = TestManager().get_test_data().data_name
@@ -100,7 +100,7 @@ class TestDockerKitsBench(TestBase):
         with allure.step("Add attachment"):
             img_file_name = TestManager().get_test_data().img_file_name
             added_project_page.get_page_screenshot(img_file_name)
-            img_encode64 = FileUtils().base_64_encode(img_file_name)
+            img_encode64 = FileUtils().encode_in_base_64(img_file_name)
             img_content_type = TestManager().get_test_data().content_type_img
             data_key = TestManager().get_test_data().data_name
             headers_key = TestManager().get_test_data().content_type_name
@@ -108,7 +108,7 @@ class TestDockerKitsBench(TestBase):
                         headers_key: img_content_type}
             img_response = Builder().add_attachment(client, Routes.ADD_ATTACH, test_id, data_img)
             AssertionBase().assert_status_code(img_response, HTTPStatus.OK)
-            assert added_project_page.added_test_in_table(test_name)
+            assert added_project_page.is_added_test_in_table(test_name)
 
         with allure.step("Go to Testinfo Page"):
             added_project_page.click_added_test_button()
