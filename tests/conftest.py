@@ -38,6 +38,7 @@ def setup_function(request: FixtureRequest):
         Logger.info("Closing browser")
         BrowserServices.Instance.browser.quit()
 
+
 @pytest.fixture(scope='class')
 def client():
     return ApiIClient(Configuration().get_config_data().apiUrl)
