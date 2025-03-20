@@ -1,16 +1,30 @@
 {
+  "endpoints":{
+    "token": "/token/get",
+    "json_list": "/test/get/json",
+    "new_test": "test/put",
+    "add_logs": "/test/put/log",
+    "add_attach": "/test/put/attachment"
+  },
+  "params": {
+    "variant": "variant",
+    "project_id": "projectId",
+    "sid": "SID",
+    "project_name": "projectName",
+    "test_name": "testName",
+    "method_name": "methodName",
+    "env": "env",
+    "test_id": "testId"
+  },
   "variant": 2,
   "cookie_name": "token",
   "footer": "Version: {}",
+  "testing_project": "Nexage",
   "project_id": 1,
-  "project_name": "Test_Project_New_18",
+  "project_name": "Test_Project",
   "alert_message": "Project {} saved",
   "SID": "Test_SID",
   "env": "localhost",
-  "test": {
-    "testName": "New_test",
-    "methodName": "Test_method"
-  },
   "img_file_name": "img_test.png",
   "data_name": "content",
   "content_type_name": "contentType",

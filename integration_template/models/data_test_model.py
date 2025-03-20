@@ -1,17 +1,20 @@
 from pydantic import BaseModel
-from integration_template.models.model_test import ModelTest
+from integration_template.models.endpoints_model import EndpointsModel
+from integration_template.models.params_model import ParamsModel
 
 
 class DataTestModel(BaseModel):
+    endpoints: EndpointsModel
+    params: ParamsModel
     variant: int
     cookie_name: str
     footer: str
+    testing_project: str
     project_id: int
     project_name: str
     alert_message: str
     SID: str
     env: str
-    test: ModelTest
     img_file_name: str
     data_name: str
     content_type_name: str

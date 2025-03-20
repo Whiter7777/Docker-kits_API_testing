@@ -1,18 +1,22 @@
-from py_selenium_auto.forms.form import Form
+from pages.base_page import BasePage
 from py_selenium_auto_core.locator.locator import Locator
 from selenium.webdriver.common.by import By
 from py_selenium_auto.elements.text_box import TextBox
 
 
-class NexageProjectPage(Form):
-    def __init__(self):
-        super().__init__(Locator(By.XPATH, "//*[@class='breadcrumb']//*[contains(text(),'Nexage')]"),
-                         "Nexage Project Page")
-        self.add_test_button = self._element_factory.get_button(Locator(
-            By.CLASS_NAME, "btn btn-xs btn-primary pull-right"), "Add Test Button")
+class ProjectPage(BasePage):
+    def __get_added_test_button(self, test_name):
+        return self._element_factory.get_button(Locator(
+            By.XPATH, f"//*[text()='{test_name}']"), "Added Test")
 
-    def is_page_displayed(self):
-        return self.state.wait_for_displayed()
+    def __init__(self):
+        super().__init__(Locator(By.XPATH, "//*[@data-target='#addTest']"), "Project Page")
+
+    def is_added_test_in_table(self, test_name):
+        return self.__get_added_test_button(test_name).state.wait_for_displayed()
+
+    def click_added_test_button(self, test_name):
+        self.__get_added_test_button(test_name).click()
 
     def get_test_methods(self):
         test_methods_list = self._element_factory.find_elements(

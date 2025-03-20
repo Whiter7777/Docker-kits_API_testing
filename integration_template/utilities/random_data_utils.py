@@ -1,5 +1,6 @@
 import random
 from string import ascii_letters, digits
+from datetime import datetime, date, time
 
 
 class RandomDataUtils:
@@ -11,3 +12,8 @@ class RandomDataUtils:
                 random.randint(word_num_min_max[0], word_num_min_max[1])))
             random_text += word+" "
         return random_text.strip()
+
+    @staticmethod
+    def get_random_data_postfix(base_name):
+        postfix = datetime.now().strftime('%Y-%m-%d_%H:%M')
+        return f"{base_name}_{postfix}"

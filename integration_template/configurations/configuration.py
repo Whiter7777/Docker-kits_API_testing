@@ -11,4 +11,4 @@ class Configuration:
 
     @classmethod
     def get_config_data(cls):
-        return ConfigModel.model_validate_json(JsonUtils().deserialize_json(cls.config_file_path))
+        return ConfigModel.model_validate_json(JsonUtils.deserialize_json(cls.config_file_path))

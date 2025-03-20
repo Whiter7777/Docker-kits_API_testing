@@ -30,6 +30,13 @@ def setup_session(request):
     yield
 
 
+@pytest.hookimpl(tryfirst=True, hookwrapper=True)
+def pytest_runtest_makereport(item):
+    report = (yield).get_result()
+    if not getattr(item, 'report', None) or not report.passed:
+        setattr(item, 'report', report)
+
+
 @pytest.fixture(scope="function", autouse=True)
 def setup_function(request: FixtureRequest):
     BrowserServices.Instance.browser.maximize()
